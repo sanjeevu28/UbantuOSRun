@@ -1,6 +1,5 @@
 name: Hello World CI/CD
 
-# Trigger workflow on every push
 on:
   push:
     branches:
@@ -11,9 +10,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print Hello World
-        run: echo "Hello World!"
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-      - name: Print success message
+      - name: Print Build in Progress
+        run: echo "Build Started..."
+
+      - name: Run Build Command
+        run: |
+          echo "Building Application..."
+          mkdir build
+          cp index.html build/
+
+      - name: Print Success Message
         run: echo "GitHub Actions CI/CD is working!"
-
