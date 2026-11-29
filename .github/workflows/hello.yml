@@ -20,7 +20,7 @@ jobs:
         run: |
           echo "Building Application..."
           mkdir build
-          cp index.html build/
+          cp Index.html build/
 
       - name: Print Success Message
         run: echo "GitHub Actions CI/CD is working!"
